@@ -336,3 +336,9 @@ function toggleUnit() {
 form.addEventListener("submit", handleSearch);
 unitButton.addEventListener("click", toggleUnit);
 renderRecent();
+
+// after a reload, show the last city again (the cache keeps this cheap)
+const lastCity = loadRecent()[0];
+if (lastCity) {
+  showWeather(lastCity);
+}
