@@ -1,0 +1,2 @@
+Site: https://nyadegari.github.io/weather-midterm/
+Repo: https://github.com/NYadegari/weather-midterm
