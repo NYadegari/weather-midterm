@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>هوای شهر من</title>
+    <!-- the Persian font comes from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <h1 class="page-title">هوای شهر من</h1>
+
+      <!-- search form: the user types a city and presses the button or Enter -->
+      <form id="search-form" class="search-form" novalidate>
+        <label class="visually-hidden" for="city-input">نام شهر</label>
+        <input
+          id="city-input"
+          type="text"
+          placeholder="نام شهر را بنویسید، مثلا تهران"
+          autocomplete="off"
+        />
+        <button id="search-button" type="submit">جستجو</button>
+      </form>
+
+      <!-- the last five cities, filled in by script.js -->
+      <div id="recent" class="recent" hidden></div>
+
+      <!-- all messages go here (errors and notes), never in an alert -->
+      <div
+        id="message"
+        class="message"
+        role="status"
+        aria-live="polite"
+        hidden
+      ></div>
+
+      <!-- shown only when a search finds more than one city -->
+      <section id="choices" class="choices" hidden>
+        <h2 class="section-title">کدام شهر؟</h2>
+        <ul id="choices-list" class="choices-list"></ul>
+      </section>
+
+      <!-- big card with the weather right now -->
+      <section id="current" class="current" hidden>
+        <div class="current-top">
+          <div>
+            <h2 id="current-city" class="current-city"></h2>
+            <p id="current-desc" class="current-desc"></p>
+            <!-- shown only when the data is old and a fresh request failed -->
+            <span id="stale-badge" class="stale-badge" hidden>داده‌ی قدیمی</span>
+          </div>
+          <div id="current-icon" class="current-icon" aria-hidden="true"></div>
+        </div>
+        <p id="current-temp" class="current-temp"></p>
+        <!-- feels-like temperature, humidity and wind -->
+        <dl class="current-details">
+          <div>
+            <dt>دمای احساسی</dt>
+            <dd id="current-feels"></dd>
+          </div>
+          <div>
+            <dt>رطوبت</dt>
+            <dd id="current-humidity"></dd>
+          </div>
+          <div>
+            <dt>سرعت باد</dt>
+            <dd id="current-wind"></dd>
+          </div>
+        </dl>
+        <!-- switches between Celsius and Fahrenheit -->
+        <button id="unit-button" class="unit-button" type="button"></button>
+      </section>
+
+      <!-- seven small cards, one for each day -->
+      <section id="forecast" class="forecast" hidden>
+        <h2 class="section-title">پیش‌بینی هفت روز</h2>
+        <ul id="forecast-list" class="forecast-list"></ul>
+      </section>
+    </main>
+
+    <!-- all the logic is in this one file -->
+    <script src="script.js"></script>
+  </body>
+</html>

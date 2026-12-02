@@ -1,0 +1,393 @@
+/* colors and the shared corner size, so I only change them in one place */
+:root {
+  --ink: #1d2b36;
+  --muted: #5d6f7c;
+  --paper: #f3f6f8;
+  --line: #d3dde4;
+  --accent: #0e6e8c;
+  --accent-ink: #ffffff;
+  --danger-bg: #fdecea;
+  --danger-ink: #8a1f17;
+  --info-bg: #e5f1f6;
+  --info-ink: #0b4a5f;
+  --radius: 16px;
+}
+
+/* make the hidden attribute always win, even over display rules like flex */
+[hidden] {
+  display: none !important;
+}
+
+/* padding and border count inside the width, much easier to size things */
+* {
+  box-sizing: border-box;
+}
+
+/* page background, Persian font, and no sideways scrolling */
+body {
+  margin: 0;
+  font-family: "Vazirmatn", Tahoma, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* the centered column that holds everything */
+.page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+/* the big title at the top */
+.page-title {
+  margin: 0 0 16px;
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+/* smaller headings like "which city?" and the forecast title */
+.section-title {
+  margin: 24px 0 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* hides the label from the eyes but screen readers can still read it */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* the search box and button sit side by side */
+.search-form {
+  display: flex;
+  gap: 8px;
+}
+
+/* the text box takes all the space the button leaves */
+.search-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+}
+
+/* the search button */
+.search-form button {
+  padding: 12px 24px;
+  font: inherit;
+  font-weight: 600;
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  cursor: pointer;
+}
+
+/* faded button while we wait for the answer */
+.search-form button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+/* a bright outline when someone uses the keyboard, so they know where they are */
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid #f2b705;
+  outline-offset: 2px;
+}
+
+/* the row of recent cities under the form */
+.recent {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* each recent city is a small pill */
+.recent button {
+  padding: 4px 14px;
+  font: inherit;
+  font-size: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* the border gets colored when you point at a pill */
+.recent button:hover {
+  border-color: var(--accent);
+}
+
+/* the box for notes like "this came from the cache" */
+.message {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--info-bg);
+  color: var(--info-ink);
+}
+
+/* same box but red, for errors */
+.message.error {
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+}
+
+/* the list of cities to choose from, one per row */
+.choices-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* each city in that list is a wide button */
+.choices-list button {
+  width: 100%;
+  padding: 12px 16px;
+  font: inherit;
+  text-align: right;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* highlight the city under the mouse */
+.choices-list button:hover {
+  border-color: var(--accent);
+}
+
+/* province and country go on their own line in a softer color */
+.choices-list small {
+  display: block;
+  color: var(--muted);
+}
+
+/* the big weather card, light colors for daytime */
+.current {
+  position: relative;
+  margin-top: 24px;
+  padding: 24px;
+  border-radius: 24px;
+  color: #10303d;
+  background: linear-gradient(160deg, #bfe6f7 0%, #f9e9b8 100%);
+}
+
+/* when the "night" class is added the card turns dark */
+.current.night {
+  color: #eef1ff;
+  background: linear-gradient(160deg, #141b3d 0%, #3a2f6b 100%);
+}
+
+/* city name on one side and the weather symbol on the other */
+.current-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* city and country name */
+.current-city {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+/* the weather in words, like "rainy" */
+.current-desc {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+/* small outlined tag that warns the data is old */
+.stale-badge {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+}
+
+/* the big weather symbol */
+.current-icon {
+  font-size: 4rem;
+  line-height: 1;
+}
+
+/* the temperature, the biggest text on the page */
+.current-temp {
+  margin: 8px 0 16px;
+  font-size: 4.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+/* feels-like, humidity and wind in a row that wraps if it is too tight */
+.current-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin: 0;
+}
+
+/* the small name above each detail */
+.current-details dt {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+/* the value itself */
+.current-details dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* °C / °F button stuck to the bottom corner of the card */
+.unit-button {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  padding: 6px 16px;
+  font: inherit;
+  font-size: 0.9rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* seven equal columns, one for each day */
+.forecast-list {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* one small day card */
+.forecast-list li {
+  padding: 12px 8px;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+/* weekday name */
+.day-name {
+  font-weight: 600;
+}
+
+/* the small weather symbol of that day */
+.day-icon {
+  font-size: 2rem;
+  line-height: 1.4;
+}
+
+/* the weather in words under the symbol, small and quiet */
+.day-desc {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+/* highest temperature, a bit bolder */
+.day-max {
+  font-weight: 600;
+}
+
+/* lowest temperature and rain chance, quieter than the max */
+.day-min,
+.day-rain {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* label and value each get their own line, so nothing breaks in the middle */
+.day-label,
+.day-value {
+  display: block;
+}
+
+/* the label is a bit smaller than the number under it */
+.day-label {
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+/* medium screens: seven cards share a small width, so shrink the text a little */
+@media (min-width: 600px) and (max-width: 899px) {
+  .forecast-list {
+    gap: 6px;
+  }
+
+  .forecast-list li {
+    padding: 10px 4px;
+  }
+
+  .day-name {
+    font-size: 0.9rem;
+  }
+
+  .day-icon {
+    font-size: 1.6rem;
+  }
+
+  .day-min,
+  .day-rain {
+    font-size: 0.8rem;
+  }
+
+  .day-label {
+    font-size: 0.7rem;
+  }
+}
+
+/* on phones: day cards go under each other, label and value sit on one line,
+   and the card gets extra room at the bottom for the unit button */
+@media (max-width: 599px) {
+  .forecast-list {
+    grid-template-columns: 1fr;
+  }
+
+  .day-label,
+  .day-value {
+    display: inline;
+  }
+
+  .day-label::after {
+    content: ": ";
+  }
+
+  .current-temp {
+    font-size: 3.5rem;
+  }
+
+  .current {
+    padding-bottom: 64px;
+  }
+}
